@@ -1,0 +1,390 @@
+:root {
+    /* Colores para Modo Claro */
+    --primary-color: #0d47a1; /* Azul marino de la Grand Line */
+    --secondary-color: #1976d2; /* Azul océano */
+    --text-color: #212121; /* Gris oscuro para texto general */
+    --light-text-color: #ffffff; /* Blanco para texto en fondos oscuros */
+    --dark-bg-color: #b71c1c; /* Rojo intenso para elementos importantes */
+    --accent-color: #fcd742; /* Amarillo brillante (sombrero de paja) */
+    --hover-bg-onepiece: #e0e0e0; /* Gris claro para fondos hover */
+    --body-bg-color: #eceff1; /* Un fondo azul grisáceo suave */
+    --hero-bg-color: rgba(255, 255, 255, 0.95); /* Fondo blanco casi opaco */
+    --particles-color: #fcd742; /* Color inicial de las partículas y líneas */
+
+    /* Fuentes */
+    --font-fancy: 'Bebas Neue', cursive; /* Fuente para títulos llamativos */
+    --font-body: 'Open Sans', sans-serif; /* Fuente legible para el cuerpo */
+}
+
+/* Variables para Modo Oscuro */
+body.dark-mode {
+    --primary-color: #212121; /* Gris oscuro para el header */
+    --secondary-color: #424242; /* Gris más claro para el fondo de partículas */
+    --text-color: #e0e0e0; /* Texto claro */
+    --light-text-color: #212121; /* Texto oscuro en fondo claro (invertido) */
+    --dark-bg-color: #ef9a9a; /* Un rojo más suave para elementos importantes */
+    --accent-color: #ffe082; /* Amarillo más suave */
+    --hover-bg-onepiece: #616161; /* Gris oscuro para hover */
+    --body-bg-color: #303030; /* Fondo gris oscuro general */
+    --hero-bg-color: rgba(66, 66, 66, 0.95); /* Fondo oscuro casi opaco para el hero */
+    --particles-color: #bbdefb; /* Azul claro para las partículas en modo oscuro */
+}
+
+
+body {
+    font-family: var(--font-body);
+    margin: 0;
+    font-size: 1.1em;
+    background-color: var(--body-bg-color);
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden; /* Evita desbordamiento horizontal */
+    transition: background-color 0.5s ease; /* Transición suave para el cambio de fondo */
+    color: var(--text-color); /* Color de texto base */
+}
+
+a {
+    text-decoration: none;
+    color: var(--text-color);
+}
+
+/* Fondo de partículas */
+#particles-js {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background-color: var(--secondary-color); /* Color de fondo para las partículas (azul océano) */
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    z-index: -1; /* Envía las partículas al fondo */
+    opacity: 0.9;
+    transition: background-color 0.5s ease; /* Transición suave para el cambio de fondo de partículas */
+}
+
+header {
+    display: flex;
+    background-color: var(--primary-color); /* Azul marino */
+    min-height: 90px;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2); /* Sombra más fuerte */
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 5px solid var(--accent-color); /* Borde amarillo decorativo */
+    transition: background-color 0.5s ease, border-color 0.5s ease;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    color: var(--light-text-color);
+    animation: fadeInScale 1s ease-out; /* Animación de entrada más apropiada */
+}
+
+.logo img {
+    height: 70px;
+    margin-right: 15px;
+    border-radius: 50%; /* Bordes redondos para el logo */
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.4); /* Sombra más pronunciada para el logo */
+    border: 4px solid var(--accent-color); /* Borde amarillo alrededor del logo */
+    transition: border-color 0.5s ease;
+}
+
+.logo .one-piece {
+    font-family: var(--font-fancy);
+    font-size: 2.8em; /* Título más grande */
+    color: var(--light-text-color);
+    letter-spacing: 3px;
+    text-shadow: 4px 4px 8px rgba(0, 0, 0, 0.4); /* Sombra para el texto */
+    text-transform: uppercase; /* Todo en mayúsculas */
+    transition: color 0.5s ease;
+}
+
+.main-nav {
+    display: flex;
+    gap: 20px; /* Más espacio entre los enlaces */
+}
+
+.main-nav .nav-link {
+    font-weight: 700;
+    padding: 12px 22px;
+    font-size: 1.3em; /* Tamaño de fuente ligeramente más grande */
+    transition: all 0.3s ease;
+    position: relative;
+    color: var(--light-text-color);
+    display: flex;
+    align-items: center;
+    gap: 10px; /* Espacio entre el icono y el texto */
+    text-transform: uppercase;
+}
+
+.main-nav .nav-link .material-icons {
+    font-size: 1.4em; /* Tamaño del icono */
+    vertical-align: middle;
+}
+
+.main-nav .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%) scaleX(0);
+    width: 0;
+    height: 5px; /* Un poco más grueso */
+    background-color: var(--accent-color); /* Color del subrayado amarillo */
+    transition: transform 0.3s ease, width 0.3s ease, background-color 0.5s ease;
+    border-radius: 3px;
+}
+
+.main-nav .nav-link:hover::after,
+.main-nav .nav-link.active::after {
+    transform: translateX(-50%) scaleX(1);
+    width: 100%;
+}
+
+.main-nav .nav-link:hover {
+    color: var(--accent-color); /* Texto amarillo al pasar el ratón */
+    background-color: var(--dark-bg-color); /* Fondo rojo intenso */
+    border-radius: 10px;
+    transform: translateY(-5px) scale(1.02); /* Mayor levantamiento y ligero zoom */
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease, background-color 0.5s ease, color 0.5s ease, border-color 0.5s ease;
+}
+
+/* Estilos para el botón de menú móvil */
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    width: 40px; /* Más grande */
+    height: 30px; /* Más grande */
+    position: relative;
+    z-index: 1001;
+}
+
+.menu-toggle span {
+    display: block;
+    width: 100%;
+    height: 4px;
+    background-color: var(--light-text-color);
+    margin-bottom: 7px; /* Más espacio */
+    transition: all 0.3s ease, background-color 0.5s ease;
+    border-radius: 2px;
+}
+
+.menu-toggle.active span:nth-child(1) {
+    transform: translateY(11px) rotate(45deg);
+}
+
+.menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-toggle.active span:nth-child(3) {
+    transform: translateY(-11px) rotate(-45deg);
+}
+
+/* Sección de contenido principal */
+main {
+    padding: 50px 20px;
+    max-width: 1300px; /* Un poco más ancho */
+    margin: 0 auto;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+.hero-section {
+    background-color: var(--hero-bg-color);
+    padding: 70px 40px; /* Más padding */
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    margin-top: 60px;
+    animation: fadeIn 1.2s ease-out;
+    border: 3px solid var(--accent-color); /* Borde amarillo para resaltar */
+    transition: background-color 0.5s ease, border-color 0.5s ease;
+}
+
+.hero-section h1 {
+    font-family: var(--font-fancy);
+    font-size: 4.5em; /* Título mucho más grande */
+    color: var(--primary-color); /* Azul marino */
+    margin-bottom: 25px;
+    text-shadow: 3px 3px 7px rgba(0, 0, 0, 0.2);
+    line-height: 1.1;
+    text-transform: uppercase;
+    transition: color 0.5s ease;
+}
+
+.hero-section p {
+    font-family: var(--font-body);
+    font-size: 1.6em; /* Párrafo más grande */
+    color: var(--text-color);
+    margin-bottom: 40px;
+    line-height: 1.7;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+    transition: color 0.5s ease;
+}
+
+.cta-button {
+    background-color: var(--dark-bg-color); /* Rojo intenso */
+    color: var(--light-text-color);
+    padding: 18px 40px;
+    border: none;
+    border-radius: 35px;
+    font-size: 1.4em;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease, background-color 0.5s ease, color 0.5s ease;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.cta-button:hover {
+    background-color: #e53935; /* Un rojo ligeramente más claro */
+    transform: translateY(-7px) scale(1.06);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    border: 2px solid var(--accent-color); /* Borde amarillo al pasar el ratón */
+}
+
+
+/* Animaciones */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInScale { /* Nueva animación para el logo */
+    0% { opacity: 0; transform: scale(0.5); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+
+@media (max-width: 992px) {
+    .main-nav {
+        gap: 15px;
+    }
+    .main-nav .nav-link {
+        padding: 10px 18px;
+        font-size: 1.2em;
+    }
+    .logo .one-piece {
+        font-size: 2.2em;
+    }
+    .hero-section h1 {
+        font-size: 3.5em;
+    }
+    .hero-section p {
+        font-size: 1.4em;
+    }
+}
+
+
+@media (max-width: 768px) {
+    header {
+        padding: 10px 20px;
+    }
+
+    .logo img {
+        height: 60px;
+    }
+
+    .logo .one-piece {
+        font-size: 2em;
+    }
+
+    .main-nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: var(--primary-color); /* Fondo azul marino semitransparente */
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        transform: translateX(100%);
+        transition: transform 0.4s ease-in-out, background-color 0.5s ease;
+        z-index: 999;
+    }
+
+    .main-nav.active {
+        transform: translateX(0);
+    }
+
+    .main-nav .nav-link {
+        display: flex;
+        justify-content: center;
+        padding: 20px 0;
+        text-align: center;
+        font-size: 2em; /* Enlaces más grandes para fácil interacción */
+        color: var(--light-text-color);
+        width: 85%; /* Ancho de los enlaces en el menú móvil */
+        margin-bottom: 20px;
+        border-bottom: 2px solid rgba(255, 255, 255, 0.5); /* Separador más visible */
+        border-radius: 12px;
+        transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .main-nav .nav-link:last-child {
+        border-bottom: none;
+    }
+
+    .main-nav .nav-link:hover {
+        background-color: var(--dark-bg-color); /* Fondo rojo intenso al pasar el ratón */
+        color: var(--accent-color); /* Texto amarillo al pasar el ratón */
+        transform: scale(1.08); /* Pequeño zoom al pasar el ratón */
+    }
+
+    .main-nav .nav-link::after {
+        display: none;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .hero-section h1 {
+        font-size: 2.8em;
+    }
+    .hero-section p {
+        font-size: 1.2em;
+    }
+    .cta-button {
+        font-size: 1.2em;
+        padding: 15px 30px;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo .one-piece {
+        font-size: 1.6em;
+        letter-spacing: 2px;
+    }
+    .logo img {
+        height: 50px;
+        margin-right: 10px;
+    }
+    .main-nav .nav-link {
+        font-size: 1.7em;
+        padding: 18px 0;
+    }
+    .hero-section h1 {
+        font-size: 2.2em;
+    }
+    .hero-section p {
+        font-size: 1.1em;
+    }
+    .cta-button {
+        font-size: 1.1em;
+        padding: 12px 25px;
+    }
+}
